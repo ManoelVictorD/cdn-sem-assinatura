@@ -25,3 +25,21 @@ Nascimento em 22/12/2026. Veredito por especialista: PASSA com evidência ou N/A
 | ESP-19 | Release e supply chain | PASSA | release com SBOM e atestação, actions por SHA e SBOM CycloneDX no CI |
 | ESP-20 | Observabilidade e incidente | PASSA | uptime horário do Pages, `security.txt`, issue de alerta, rollback e SLO numérico |
 | ESP-21 | Dados, ML e IA Aplicada | N/A | sem modelo nem inferência: regras determinísticas sobre o material declarado, superfície de ML inexistente |
+
+## Revalidacao ESP-15 a ESP-21 (22/12/2026, passada das 16:30)
+
+Conferencia ao vivo sobre o HEAD 5a40f1a4a3 (arvore remota, workflows e
+check-runs verdes), frente E do lote de 22/12. Correcao aplicada nesta
+passada onde faltava, um commit por repo. Veredito sem prova nao conta:
+cada linha cita o arquivo ou job conferido.
+
+- ESP-15 Performance: PASSA. `scripts/perf-budget.mjs` via npm run perf-budget no CI, peso medido abaixo do teto.
+- ESP-16 Acessibilidade: PASSA. axe no job Gate visual (axe + regressao visual + matriz) verde no HEAD.
+- ESP-17 Codigo limpo e higiene: PASSA. npm run lint, design-lint e typecheck no CI; `.editorconfig` e `.gitattributes` criados nesta passada.
+- ESP-18 Documentacao e DX: PASSA. README com exemplo executavel em
+  bloco de codigo, SECURITY.md, CHANGELOG.md e CONTRIBUTING.md na raiz
+  e `llms.txt` criado nesta passada na raiz do repositorio, com links
+  para as paginas em Markdown (baseline A159).
+- ESP-19 Release e supply chain: PASSA. `.github/workflows/release.yml` com SBOM SPDX e attestations write, job SBOM (CycloneDX) verde e drill de rollback com RTO medido.
+- ESP-20 Observabilidade e incidente: PASSA. `.github/workflows/uptime.yml`, `docs/SLO.md`, `INCIDENT-RESPONSE.md`, security.txt publicado e `docs/RUNBOOK.md` criado nesta passada.
+- ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo nem inferencia, regras deterministicas sobre o material declarado.
