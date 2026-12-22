@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDN Sem Assinatura: varra a carga que entra pelo CDN</title>
+<meta name="description" content="Automação local que varre HTML, lockfiles e registros de service worker, lista script sem integridade, service worker desconhecido e o padrão da campanha de pacotes sem biblioteca via CDN, com roteiro de remoção, bloqueio e rotação em português.">
+<meta name="theme-color" content="#26215c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="CDN Sem Assinatura: varra a carga que entra pelo CDN">
+<meta property="og:description" content="Varredura local de cargas de CDN sem integridade e service worker desconhecido, sem executar código algum, com roteiro de remoção, bloqueio e rotação.">
+<meta property="og:url" content="https://manoelvictord.github.io/cdn-sem-assinatura/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://manoelvictord.github.io/cdn-sem-assinatura/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CDN Sem Assinatura", "url": "https://manoelvictord.github.io/cdn-sem-assinatura/", "description": "Varredura local de cargas de CDN sem integridade e service worker desconhecido, com roteiro de remoção, bloqueio e rotação em português.", "inLanguage": "pt-BR", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'">
+<link rel="manifest" href="public/manifest.webmanifest">
+<link rel="icon" href="public/icons/icon-192.png">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<a class="pular" href="#ferramenta">Pular para a ferramenta</a>
+<div class="casca">
+<aside class="trilho" tabindex="0" aria-label="Manifesto e caso que motiva a ferramenta">
+  <p class="selo">Automação local · IA Aplicada · Cybersecurity</p>
+  <h1>CDN<br>Sem<br>Assinatura</h1>
+  <p class="sub">O pacote não tinha biblioteca. Entrou pelo espelho de CDN, instalou um service worker proxy na origem do visitante e passou a repassar até o login. Cole o HTML, o lockfile ou o registro de service workers: a varredura lê como texto, não executa nada e não busca URL alguma.</p>
+  <figure class="diagrama" aria-label="Diagrama animado: caixas de carga chegando do CDN a um portão de navegador, uma delas carimbada sem assinatura">
+    <svg viewBox="0 0 300 210" role="img" aria-hidden="true">
+      <rect x="196" y="34" width="78" height="142" rx="4" class="portao"></rect>
+      <text x="235" y="62" text-anchor="middle" class="svg-titulo">ORIGEM</text>
+      <text x="235" y="80" text-anchor="middle" class="svg-texto">do visitante</text>
+      <line x1="210" y1="96" x2="260" y2="96" class="svg-linha"></line>
+      <line x1="210" y1="110" x2="248" y2="110" class="svg-linha"></line>
+      <g class="caixa caixa-1"><rect x="18" y="30" width="58" height="40" rx="3"></rect><text x="47" y="55" text-anchor="middle">script</text></g>
+      <g class="caixa caixa-2"><rect x="18" y="86" width="58" height="40" rx="3"></rect><text x="47" y="111" text-anchor="middle">pacote</text></g>
+      <g class="caixa caixa-3"><rect x="18" y="142" width="58" height="40" rx="3"></rect><text x="47" y="167" text-anchor="middle">worker</text></g>
+      <path d="M76 50 L196 70" class="rota rota-1"></path>
+      <path d="M76 106 L196 106" class="rota rota-2"></path>
+      <path d="M76 162 L196 142" class="rota rota-3"></path>
+      <g class="carimbo"><rect x="84" y="108" width="108" height="28" rx="3"></rect><text x="138" y="127" text-anchor="middle">SEM ASSINATURA</text></g>
+    </svg>
+    <figcaption>Três cargas, um portão, nenhum hash conferido: é esse desenho que a varredura procura.</figcaption>
+  </figure>
+  <p class="caso"><strong>Caso que motiva a ferramenta:</strong> campanha divulgada em 17/12/2026 usou 8 pacotes npm sem código de biblioteca, carregados por espelhos de CDN, para instalar service worker proxy na origem do visitante e repassar o tráfego, incluindo login, a relés do operador, com manifesto trocado sem assinatura nem hash (Amazon Inspector, 17/12/2026). Os nomes dos pacotes não constam da fonte consultada para este projeto, então nenhum nome é inventado aqui: a detecção é pelo padrão da carga. Confira o aviso original antes de agir.</p>
+</aside>
+
+<main id="ferramenta" class="coluna">
+  <section aria-labelledby="titulo-entrada" class="bloco">
+    <h2 id="titulo-entrada"><span class="passo">Passo 1</span> Cole o material para varrer</h2>
+    <p class="ajuda">Aceita HTML da página, <code>package-lock.json</code>, <code>yarn.lock</code>, <code>package.json</code>, código de service worker e registro de service workers em JSON. Tudo é lido como texto: nenhum código colado é executado e nenhuma URL é buscada. A política de segurança da página bloqueia qualquer conexão de rede.</p>
+    <div class="exemplos" role="group" aria-label="Exemplos prontos">
+      <button type="button" data-exemplo="vulneravel">Exemplo: página exposta</button>
+      <button type="button" data-exemplo="seguro">Exemplo: cargas assinadas</button>
+      <button type="button" data-exemplo="lockfile">Exemplo: lockfile pelo espelho</button>
+    </div>
+    <label class="rotulo" for="entrada">HTML, lockfile ou registro</label>
+    <textarea id="entrada" rows="15" spellcheck="false" placeholder="&lt;script src=&quot;https://unpkg.com/pacote-exemplo&quot;&gt;&lt;/script&gt;"></textarea>
+    <div class="grade-campos">
+      <div>
+        <label class="rotulo" for="sw-conhecidos">Service workers conhecidos (um caminho por linha)</label>
+        <textarea id="sw-conhecidos" rows="3" spellcheck="false" placeholder="/sw.js"></textarea>
+      </div>
+      <div>
+        <label class="rotulo" for="hosts-confiaveis">Hosts declarados confiáveis (um por linha)</label>
+        <textarea id="hosts-confiaveis" rows="3" spellcheck="false" placeholder="cdn.da-empresa.example"></textarea>
+      </div>
+    </div>
+    <div class="acoes">
+      <button type="button" id="analisar" class="primario">Varrer agora</button>
+      <label class="arquivo">Abrir arquivo<input type="file" id="arquivo" accept=".html,.json,.txt,.lock,.js,text/plain,application/json,text/html"></label>
+      <button type="button" id="limpar">Limpar</button>
+    </div>
+    <p id="estado" class="estado" role="status" aria-live="polite">Estado: aguardando entrada. Nenhum dado foi enviado a lugar algum.</p>
+    <details class="regras">
+      <summary>O que as regras C01 a C16 procuram</summary>
+      <ul>
+        <li><strong>C01 a C04</strong> carga externa sem integridade, sem versão fixada, com hash fraco ou sem crossorigin.</li>
+        <li><strong>C05 e C06</strong> service worker externo, desconhecido ou com sinal de proxy.</li>
+        <li><strong>C07, C08, C15 e C16</strong> pacote sem integridade, resolvido por espelho de CDN ou sem fixação.</li>
+        <li><strong>C09</strong> combinação carga de CDN mais service worker desconhecido, o padrão da campanha conhecida.</li>
+        <li><strong>C10 a C14</strong> execução dinâmica inline, CSP frouxa ou ausente, escopo amplo e importmap sem conferência.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section aria-labelledby="titulo-resultado" aria-busy="false" id="resultado" class="bloco">
+    <h2 id="titulo-resultado"><span class="passo">Passo 2</span> Manifesto, achados e roteiro</h2>
+    <div id="vazio" class="vazio">
+      <p><strong>Nenhuma varredura ainda.</strong></p>
+      <p>Use um exemplo pronto ou cole o seu material. O resultado lista cada carga inventariada com origem e integridade, os achados por severidade e o roteiro de remoção, bloqueio e rotação na ordem de execução.</p>
+    </div>
+    <div id="painel" hidden>
+      <div class="nota-linha">
+        <div class="nota" aria-label="Nota da varredura"><span id="nota-numero">-</span><small>/100</small></div>
+        <div>
+          <p id="classificacao" class="classificacao"></p>
+          <p id="resumo" class="resumo"></p>
+          <div class="barra" aria-hidden="true"><span id="barra-preenchida"></span></div>
+        </div>
+      </div>
+      <h3>Manifesto das cargas (nada executado, nada buscado)</h3>
+      <ul id="inventario" class="manifesto"></ul>
+      <h3>Achados</h3>
+      <ul id="achados" class="achados"></ul>
+      <h3>Roteiro de remoção, bloqueio e rotação</h3>
+      <p class="ajuda">Marque cada passo ao concluir. O progresso fica só nesta página.</p>
+      <ol id="roteiro" class="roteiro"></ol>
+      <p id="progresso" class="progresso" role="status"></p>
+      <div class="acoes">
+        <button type="button" id="baixar" class="primario">Baixar relatório em Markdown</button>
+        <button type="button" id="copiar">Copiar relatório</button>
+      </div>
+    </div>
+  </section>
+  <footer class="rodape">
+    <p><strong>Limite honesto:</strong> regra local classifica sinais do material colado; ela não prova que a página esteja limpa nem que um service worker desconhecido seja malicioso. Nome de pacote da campanha entra como não publicado quando a fonte não publica. Código aberto MIT, zero dependência de runtime, CLI incluída para rodar no terminal e no CI.</p>
+    <p>CDN Sem Assinatura · projeto de portfólio de Manoel Victor Duarte · <a href="https://github.com/ManoelVictorD/cdn-sem-assinatura">código no GitHub</a></p>
+  </footer>
+</main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

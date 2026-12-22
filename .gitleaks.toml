@@ -1,0 +1,4 @@
+title = "cdn-sem-assinatura"
+
+[extend]
+useDefault = true

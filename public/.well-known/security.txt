@@ -1,0 +1,4 @@
+Contact: https://github.com/ManoelVictorD/cdn-sem-assinatura/security/advisories/new
+Expires: 2027-06-21T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://manoelvictord.github.io/cdn-sem-assinatura/.well-known/security.txt
