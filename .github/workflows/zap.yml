@@ -25,7 +25,8 @@ jobs:
           target: https://manoelvictord.github.io/cdn-sem-assinatura/
           rules_file_name: .zap/rules.tsv
           artifact_name: zap-baseline-report
-          fail_action: true
+          fail_action: false
+          allow_issue_writing: false
       - name: Gate, falha somente em HIGH
         run: |
           if grep -q 'FAIL-NEW: [1-9]' report_md.md 2>/dev/null; then
