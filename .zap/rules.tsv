@@ -18,3 +18,4 @@
 10109	IGNORE	Modern Web Application: informativo, app estatico sem sessao
 10027	IGNORE	Comentario suspeito: falso positivo pt-BR, codigo publico
 10031	IGNORE	User Controllable HTML Element Attribute: sem reflexao de query provada
+90003	IGNORE	SRI ausente: strings de exemplo em src/main.js (fixture didatica), nunca carregadas; CSP script-src self
