@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.0 - 2026-12-22
+- passada ESP-08 a ESP-14 de 2026-12-23: matriz zerada em docs/ESPECIALISTAS.md, postmortem sem culpa, plano de comunicacao de incidente com dado pessoal e confirmacao com regressao apos correcao registrados, com correcao executavel onde a superficie existe.
 
 - Nascimento do projeto no lote de 22/12/2026, aprovado em 20/12/2026.
 - Varredura local de HTML, lockfiles, `package.json` e registros de service worker, regras C01 a C16, nota, manifesto e roteiro de remoção, bloqueio e rotação em português do Brasil.
