@@ -38,3 +38,18 @@ test("acessibilidade basica: rotulos, live region e pular para conteudo", () => 
   assert.match(html, /for="entrada"/);
   assert.match(html, /lang="pt-BR"/);
 });
+
+test("ESP-16 cores forcadas com cores do sistema e foco Highlight", () => {
+  assert.match(css, /@media \(forced-colors: active\)/);
+  const bloco = css.split("@media (forced-colors: active)")[1];
+  for (const cor of ["Canvas", "CanvasText", "Highlight",
+    "HighlightText", "ButtonFace", "ButtonText", "LinkText",
+    "GrayText"]) {
+    assert.ok(bloco.includes(cor), cor);
+  }
+  assert.match(bloco, /:focus-visible/);
+  assert.match(bloco, /outline: 3px solid Highlight/);
+  assert.ok(!bloco.includes("forced-color-adjust: none"));
+  assert.match(bloco, /\.estado\.erro/);
+  assert.match(bloco, /\.achados li\.critico/);
+});
