@@ -43,3 +43,15 @@ cada linha cita o arquivo ou job conferido.
 - ESP-19 Release e supply chain: PASSA. `.github/workflows/release.yml` com SBOM SPDX e attestations write, job SBOM (CycloneDX) verde e drill de rollback com RTO medido.
 - ESP-20 Observabilidade e incidente: PASSA. `.github/workflows/uptime.yml`, `docs/SLO.md`, `INCIDENT-RESPONSE.md`, security.txt publicado e `docs/RUNBOOK.md` criado nesta passada.
 - ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo nem inferencia, regras deterministicas sobre o material declarado.
+
+## Revalidação ESP-01 a ESP-07 (23/12/2026, passada das 06:15)
+
+Conferência sobre o HEAD remoto f37cddfabc e correções aplicadas nesta passada, um dono por repo. Veredito sem prova não conta.
+
+- ESP-01 Produto: PASSA. JTBD, North Star e guarda já existiam; árvore de oportunidade e solução (OST) e classificação de Kano como hipótese sem amostra aplicados nesta passada em `docs/PRODUTO.md`. Nenhuma telemetria é coletada.
+- ESP-02 Arquitetura: PASSA. `docs/architecture.md`, ADR 0001 e núcleo puro conferidos.
+- ESP-03 UX/UI: PASSA. `docs/DESIGN.md` com referências adotadas, rejeitadas e anti-referências e identidade própria conferidos.
+- ESP-04 Front-end: PASSA. schema.org, Open Graph, canonical, sitemap e manifest conferidos no `index.html`.
+- ESP-05 Back-end/API: N/A justificado. Sem servidor nem API pública, página estática e CLI local.
+- ESP-06 Dados/BI: PASSA. `docs/DICIONARIO-DE-DADOS.md` com contrato do objeto de análise conferido.
+- ESP-07 Mobile/PWA: PASSA. Manifest completo com maskable distinto, shortcuts e capturas wide e narrow; justificativa de share_target N/A aplicada nesta passada em `docs/MOBILE.md`.

@@ -19,3 +19,11 @@ Varredura local de HTML, lockfiles, `package.json` e registros de service worker
 ## Não objetivos
 
 Buscar URL ao vivo, executar código varrido, manter lista inventada de nomes da campanha, substituir revisão de código do service worker legítimo.
+
+## Árvore de oportunidade e solução (OST)
+
+Resultado desejado: nenhuma carga externa entra em página com login sem integridade conferida. Oportunidades: carga de CDN sem hash, service worker desconhecido registrado e manifesto trocado sem assinatura. Soluções entregues: varredura local das cargas com regras C01 a C16, manifesto das cargas e roteiro marcável de remoção, bloqueio e rotação. Experimento de validação: rodar a varredura em página própria e conferir se o roteiro aponta a carga certa antes de qualquer remoção.
+
+## Classificação de Kano (hipótese, sem amostra)
+
+Hipótese sem amostra coletada, a validar com quem usa: básico, não executar código colado nem buscar URL; desempenho, nota e classificação claras por carga; encantamento, roteiro pronto para colar no chamado. Nenhuma telemetria é coletada, então a classificação não é medição.
