@@ -153,7 +153,7 @@ document.querySelectorAll("[data-exemplo]").forEach((botao) => {
 $("arquivo").addEventListener("change", async (evento) => {
   const arquivo = evento.target.files[0];
   if (!arquivo) return;
-  if (arquivo.size > 1024 * 1024) { definirEstado("erro", "Estado: arquivo maior que 1 MB recusado por segurança."); return; }
+  if (arquivo.size > 1024 * 1024) { definirEstado("erro", "Estado: arquivo maior que 1 MB recusado por segurança. Cole só o trecho com as tags de script e estilo, ou divida o arquivo em partes menores que 1 MB."); return; }
   entrada.value = await arquivo.text();
   auditar();
 });

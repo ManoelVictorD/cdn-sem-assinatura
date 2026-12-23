@@ -258,7 +258,7 @@ export function analisar(entrada, opcoes = {}) {
   const bruto = texto(entrada);
   const vazio = { erro: "", formato: "sem dados", itens: [], achados: [], nota: null, classificacao: "sem dados", roteiro: [], resumo: { scripts: 0, pacotes: 0, serviceWorkers: 0, hosts: [] } };
   if (!bruto.trim()) return { ...vazio, erro: "Entrada vazia: cole o HTML da página, o lockfile, o package.json ou o registro de service workers." };
-  if (bruto.length > 1024 * 1024) return { ...vazio, erro: "Entrada maior que 1 MB recusada por segurança." };
+  if (bruto.length > 1024 * 1024) return { ...vazio, erro: "Entrada maior que 1 MB recusada por segurança. Cole só o trecho com as tags de script e estilo, ou divida em partes menores que 1 MB." };
   let itens = [];
   let formato = "texto";
   let csp = "";
@@ -279,7 +279,7 @@ export function analisar(entrada, opcoes = {}) {
       }
       if (!itens.length) return { ...vazio, erro: "JSON válido, mas não reconheci lockfile, package.json nem registro de service workers." };
     } catch {
-      return { ...vazio, erro: "Texto comeca como JSON, mas não fecha: confira o arquivo colado." };
+      return { ...vazio, erro: "Texto começa como JSON, mas não fecha: confira se faltou uma chave de fechamento no fim do arquivo colado e cole o arquivo inteiro de novo." };
     }
   } else if (ehHtml) {
     const extraido = extrairHtml(bruto);
@@ -301,7 +301,7 @@ export function analisar(entrada, opcoes = {}) {
       }
     }
     if (!itens.length && !sinaisServiceWorker(bruto).length) {
-      return { ...vazio, erro: "Não reconheci HTML, lockfile, package.json nem registro de service worker no texto colado." };
+      return { ...vazio, erro: "Não reconheci HTML, lockfile, package.json nem registro de service worker no texto colado. Cole o HTML da página com as tags de script, ou o conteúdo do package-lock.json." };
     }
     ehHtml = false;
   }
