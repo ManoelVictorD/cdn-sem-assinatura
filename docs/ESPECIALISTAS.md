@@ -105,3 +105,40 @@ no goal do programa.
   prova; a proveniência existente é a atestação do GitHub.
 - ESP-20 Observabilidade e incidente: PASSA: `docs/RUNBOOK.md` específico, `docs/SLO.md`, workflow de uptime e plano de incidente conferidos. Profiling contínuo da fila A167 é N/A por superfície inexistente: sem serviço de longa duração operado continuamente.
 - ESP-21 Dados, ML e IA Aplicada: N/A justificado: sem modelo treinado e sem conjunto de dados publicado; auditor determinístico local. Divisão treino e teste da fila A167 é N/A por superfície inexistente.
+
+## ESP-08 a ESP-14, passada de 2026-12-25 (baseline A175)
+
+HEAD base conferido local e remoto antes da aplicacao: `297565f8dae0e93dae46347472e9e45eed961e46`.
+Veredito por disciplina, com referencia, decisao e evidencia. N/A so por
+superficie inexistente nomeada, nunca por improbabilidade.
+
+- **ESP-08 Abertura externa validada: N/A.** Sem aplicativo desktop e sem
+  Electron neste repositorio, nao ha `shell.openExternal` nem abertura de
+  destino externo pelo sistema operacional para validar. Referencia da
+  pratica: documentacao de seguranca do Electron.
+- **ESP-09 Divulgacao de vulnerabilidade IoT: N/A.** sem firmware, sem aparelho IoT e sem rede de casa: pagina estatica e CLI local.
+- **ESP-10 Comando de incidente: PASSA.** Secao de comando de incidente
+  com comandante, operacoes e comunicacao nomeados e documento vivo do
+  estado acrescentada a `INCIDENT-RESPONSE.md`, especifica do cenario deste projeto.
+  Referencia: Google SRE Workbook.
+- **ESP-11 Injecao no cabecalho Host: N/A.** sem servidor proprio, sem hospedagem virtual, sem link absoluto gerado, sem cache compartilhado e sem redefinicao de senha.
+  Referencia: OWASP WSTG-INPV-17.
+- **ESP-12 Configuracao segura por padrao: PASSA.** Linha de base por
+  ajuste conferida contra o codigo nesta data, na tabela abaixo.
+  Referencia: NIST SSDF PW.9.
+- **ESP-13 Direitos do titular sem custo: PASSA.** Secao de direitos do
+  artigo 18 da LGPD com canal nomeado, sem custo e registro acrescentada
+  a `PRIVACY.md`, especifica do dado deste projeto.
+- **ESP-14 Tabela de decisao: PASSA.** Teste executavel novo em
+  `tests/tabela-decisao-esp14.test.js` exercendo as colunas viaveis da regra central: risco da carga por origem CDN, versao fixada e integridade (`ehCdn`, `versaoFixada`, `integridadeValida`).
+  Cobertura medida pelas colunas da tabela declarada no proprio teste,
+  sem coluna viavel de fora. Referencia: ISTQB, tecnica de tabela de
+  decisao, secao 4.2.3.
+
+### Linha de base de configuracao segura por padrao (ESP-12)
+
+| Ajuste | Valor por padrao conferido | Motivo |
+| --- | --- | --- |
+| CSP da pagina (`index.html`) | `default-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'` | ferramenta nao chama rede |
+| Execucao do material varrido | HTML colado e analisado como texto, nunca executado, e a CLI nao faz rede | entrada hostil nao roda |
+| Relatorio | arquivo baixado e da pessoa, com aviso de compartilhar com criterio no `PRIVACY.md` | exposicao declarada por padrao |
