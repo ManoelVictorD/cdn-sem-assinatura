@@ -184,5 +184,5 @@ if (exemploInicial && EXEMPLOS[exemploInicial]) {
 // PWA instalável: registra o service worker da casca, conhecido e
 // versionado neste repositório. Sem suporte, a ferramenta abre igual.
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.register("sw.js").catch(() => { /* a varredura funciona sem service worker; so o uso fora de linha se perde */ });
 }

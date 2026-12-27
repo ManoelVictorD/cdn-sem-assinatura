@@ -142,3 +142,18 @@ superficie inexistente nomeada, nunca por improbabilidade.
 | CSP da pagina (`index.html`) | `default-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'` | ferramenta nao chama rede |
 | Execucao do material varrido | HTML colado e analisado como texto, nunca executado, e a CLI nao faz rede | entrada hostil nao roda |
 | Relatorio | arquivo baixado e da pessoa, com aviso de compartilhar com criterio no `PRIVACY.md` | exposicao declarada por padrao |
+
+## ESP-15 a ESP-21 em 2026-12-27
+
+Conferencia das sete praticas na varredura de scripts carregados de CDN
+sem assinatura de integridade. Nenhuma pagina exibe imagem de conteudo,
+o diagrama e desenho animado, logo srcset nao se aplica (ESP-15 N/A).
+As paginas de exemplo ganharam titulo proprio e distinto, a assinada
+que nao tinha titulo nenhum e a exposta que se chamava apenas loja
+exemplo (ESP-16). O registro do service worker passou a declarar que a
+varredura funciona sem ele (ESP-17). O .env.example novo lista o
+navegador das verificacoes e a marca de CI (ESP-18). A revisao de
+dependencias do pull request barra severidade alta, conferida no
+workflow real (ESP-19). O SLO ganhou criterio de chamado para script
+sem assinatura que deixa de ser apontado (ESP-20). A analise e leitura
+de atributos do HTML, sem modelo treinado (ESP-21 N/A).
